@@ -1,0 +1,5 @@
+# Optional local embedding runtime for EMBEDDING_PROVIDER=qwen_local.
+# CPU wheels are sufficient; the Qwen model is downloaded from Hugging Face.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers>=3.3.0

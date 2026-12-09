@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --canvas: 246 247 249;
+  --surface: 255 255 255;
+  --raised: 255 255 255;
+  --sunken: 244 245 247;
+  --foreground: 17 24 39;
+  --muted: 100 109 124;
+  --faint: 148 156 170;
+  --border: 226 229 235;
+  --border-strong: 205 210 220;
+  --brand: 79 70 229;
+  --brand-50: 238 239 255;
+  --brand-100: 224 226 255;
+  --brand-200: 199 202 254;
+  --brand-700: 67 56 202;
+  --success: 5 150 105;
+  --warning: 180 83 9;
+  --danger: 220 38 38;
+  --info: 2 132 199;
+  --diff-add: 16 185 129;
+  --diff-del: 244 63 94;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: 9 10 14;
+  --surface: 16 18 23;
+  --raised: 21 23 30;
+  --sunken: 13 15 20;
+  --foreground: 231 233 240;
+  --muted: 165 172 186;
+  --faint: 118 126 142;
+  --border: 38 42 54;
+  --border-strong: 58 63 78;
+  --brand: 129 140 248;
+  --brand-50: 28 30 56;
+  --brand-100: 33 36 68;
+  --brand-200: 52 56 100;
+  --brand-700: 165 180 252;
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  --info: 56 189 248;
+  --diff-add: 52 211 153;
+  --diff-del: 251 113 133;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: rgb(var(--canvas));
+  color: rgb(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: rgb(var(--foreground));
+  background: rgb(var(--brand-200));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brand) / 0.65);
+  outline-offset: 2px;
+}
+
+/* Thin, unobtrusive scrollbars for dense engineering surfaces. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--border-strong)) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgb(var(--border-strong));
+  background-clip: padding-box;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Shared product surfaces. */
+.card {
+  border: 1px solid rgb(var(--border));
+  border-radius: 8px;
+  background: rgb(var(--surface));
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--faint));
+}
+
+.hairline {
+  border-color: rgb(var(--border));
+}
+
+.mono {
+  font-variant-ligatures: none;
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Markdown inside agent answers and generated reports. */
+.markdown-body {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgb(var(--foreground) / 0.94);
+  overflow-wrap: anywhere;
+}
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+.markdown-body > :last-child {
+  margin-bottom: 0;
+}
+.markdown-body :where(p, ul, ol, pre, blockquote, table) {
+  margin: 0;
+}
+.markdown-body :where(h1, h2, h3, h4) {
+  margin: 0.35rem 0 0;
+  font-weight: 650;
+  line-height: 1.4;
+  color: rgb(var(--foreground));
+}
+.markdown-body h1 {
+  font-size: 16px;
+}
+.markdown-body h2 {
+  font-size: 14px;
+}
+.markdown-body h3,
+.markdown-body h4 {
+  font-size: 13px;
+}
+.markdown-body :where(ul, ol) {
+  padding-left: 1.2rem;
+}
+.markdown-body ul {
+  list-style: disc;
+}
+.markdown-body ol {
+  list-style: decimal;
+}
+.markdown-body li + li {
+  margin-top: 0.2rem;
+}
+.markdown-body a {
+  color: rgb(var(--brand));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown-body code {
+  border: 1px solid rgb(var(--border));
+  border-radius: 4px;
+  background: rgb(var(--sunken));
+  padding: 0.06rem 0.3rem;
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.markdown-body pre {
+  overflow: auto;
+  border: 1px solid rgb(var(--border));
+  border-radius: 6px;
+  background: rgb(var(--sunken));
+  padding: 0.8rem;
+  line-height: 1.6;
+}
+.markdown-body pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.markdown-body blockquote {
+  border-left: 2px solid rgb(var(--brand));
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  color: rgb(var(--muted));
+}
+.markdown-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.markdown-body table {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid rgb(var(--border));
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.markdown-body th {
+  background: rgb(var(--sunken));
+  color: rgb(var(--foreground));
+  font-weight: 600;
+}
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--border));
+}
+
+/* Code diff rendering used by PR review. */
+.diff-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.diff-row {
+  display: grid;
+  grid-template-columns: 46px minmax(max-content, 1fr);
+  min-width: 100%;
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 20px;
+  white-space: pre;
+}
+.diff-row:hover {
+  background: rgb(var(--sunken) / 0.7);
+}
+.diff-row.add {
+  background: rgb(var(--diff-add) / 0.09);
+  color: rgb(var(--diff-add));
+}
+.diff-row.del {
+  background: rgb(var(--diff-del) / 0.09);
+  color: rgb(var(--diff-del));
+}
+.diff-row.hunk {
+  background: rgb(var(--brand-50));
+  color: rgb(var(--brand));
+}
+.diff-ln {
+  padding-right: 10px;
+  text-align: right;
+  color: rgb(var(--faint));
+  user-select: none;
+  border-right: 1px solid rgb(var(--border));
+}
+
+/* Log viewer. */
+.log-view {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid rgb(var(--border));
+  border-radius: 6px;
+  background: rgb(var(--sunken));
+  padding: 12px;
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Hide number input spinners. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Streaming caret. */
+.streaming-caret::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  margin-left: 2px;
+  translate: 0 2px;
+  background: rgb(var(--brand));
+  animation: caret 1s steps(2, start) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
