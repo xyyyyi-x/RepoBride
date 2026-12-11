@@ -154,6 +154,8 @@ docker compose up -d postgres etcd minio milvus
 
 默认容器、数据库和卷使用 `repobride-*` / `repobride_*` 命名。
 
+停止服务可执行 `docker compose down`；如需同时删除本地数据卷，使用 `docker compose down -v`（会清空容器数据）。
+
 ### 3. 启动后端
 
 ```bash
