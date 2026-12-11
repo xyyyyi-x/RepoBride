@@ -135,7 +135,18 @@ sequenceDiagram
 - Python 3.11 / 3.12
 - Docker Desktop（用于 PostgreSQL + Milvus）
 
-### 1. 启动基础设施
+### 1. 配置环境变量
+
+在仓库根目录复制配置模板：
+
+```bash
+cp .env.example .env
+# 按需填写 DATABASE_URL / MILVUS_URI / LLM_API_KEY / EMBEDDING_* 等
+```
+
+后端从仓库根目录的 `.env` 读取配置；若同时存在 `backend/.env`，其中的同名变量会覆盖根目录配置。Docker Compose 同样读取根目录 `.env`。`.env` 已被 `.gitignore` 忽略，请勿提交真实密钥。
+
+### 2. 启动基础设施
 
 ```bash
 docker compose up -d postgres etcd minio milvus
@@ -143,7 +154,7 @@ docker compose up -d postgres etcd minio milvus
 
 默认容器、数据库和卷使用 `repobride-*` / `repobride_*` 命名。
 
-### 2. 启动后端
+### 3. 启动后端
 
 ```bash
 cd backend
@@ -154,16 +165,11 @@ pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-```bash
-cp .env.example .env
-# 按需填写 DATABASE_URL / MILVUS_URI / LLM_API_KEY / EMBEDDING_* 等
-```
-
 - API：<http://localhost:8000>
 - OpenAPI 文档：<http://localhost:8000/docs>
 - 健康检查：<http://localhost:8000/health>
 
-### 3. 启动前端
+### 4. 启动前端
 
 ```bash
 cd frontend
@@ -173,7 +179,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000 npm run dev
 
 访问 <http://localhost:3000>。
 
-### 4. 生产构建
+### 5. 生产构建
 
 ```bash
 cd frontend
