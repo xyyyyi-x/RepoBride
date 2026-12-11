@@ -309,6 +309,7 @@ RepoBride/
 - [API 概览](docs/api/openapi.md)
 - [设计系统](docs/design-system.md)
 - [测试与验证](docs/testing.md)
+- [RAG 示例文档](docs/examples/rag_employee_handbook.md)
 
 ---
 
