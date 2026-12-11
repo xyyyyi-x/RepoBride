@@ -191,6 +191,24 @@ npm run start
 
 ---
 
+## 开发与测试
+
+```bash
+# 后端：运行全部测试
+cd backend
+pytest app/tests -q
+
+# 前端：类型检查、Lint 与生产构建
+cd frontend
+npx tsc --noEmit
+npm run lint
+npm run build
+```
+
+部分后端用例会访问数据库、向量库或模型配置；运行前请先按上文启动基础设施，并在 `.env` 中完成对应配置。
+
+---
+
 ## 环境变量
 
 | 变量 | 说明 |
