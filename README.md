@@ -289,6 +289,15 @@ RepoBride/
 
 ---
 
+## 常见问题
+
+- **后端启动时报数据库连接失败**：先执行 `docker compose up -d postgres`，并确认 `.env` 中的 `DATABASE_URL` 与 `docker-compose.yml` 的端口、用户名和密码一致。
+- **前端请求后端失败或出现 CORS 错误**：确认后端已启动，`NEXT_PUBLIC_API_BASE_URL` 指向实际后端地址，并将前端来源加入 `CORS_ORIGINS`。
+- **私有仓库同步失败**：在 `.env` 中配置 `GITHUB_TOKEN`，私有仓库需要 `repo` 权限；未配置 Token 时只能访问公开仓库，并受 GitHub 匿名 API 速率限制。
+- **对话或评测显示降级/未评测**：这是未配置 `LLM_API_KEY`、Embedding 或 RAGAS Judge 时的预期行为，界面会明确标记，不会伪造通过结果。
+
+---
+
 ## 文档
 
 - [系统设计](docs/architecture/system_design.md)
